@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Sweetheart | Aesthetic Experience</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #D4A373;
+            /* Gold/Beige */
+            --secondary: #FAEDCD;
+            /* Cream */
+            --dark: #1A1A1A;
+            /* Soft Black */
+            --light: #FDFBF7;
+            /* Off White */
+            --accent: #BC6C25;
+            /* Caramel */
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- NAVIGATION (Glassmorphism) --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: 0.4s ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            padding: 1rem 5%;
+        }
+
+        .logo {
+            font-size: 2rem;
+            color: var(--dark);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 0.8rem;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-btn {
+            padding: 0.8rem 2rem;
+            border: 1px solid var(--dark);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--dark);
+            z-index: -1;
+            transition: 0.4s;
+        }
+
+        .cta-btn:hover::before {
+            width: 100%;
+        }
+
+        .cta-btn:hover {
+            color: white;
+            border-color: var(--dark);
+        }
+
+        /* --- HERO SECTION (Video Background) --- */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.6);
+        }
+
+        .hero-content {
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 0.8s;
+        }
+
+        .hero .cta-btn {
+            background: white;
+            color: var(--dark);
+            border: none;
+            opacity: 0;
+            animation: fadeUp 1s forwards 1.1s;
+        }
+
+        .hero .cta-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        .section {
+            padding: 6rem 10%;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 4rem;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-img {
+            position: relative;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 20px 20px 0px var(--secondary);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* --- MENU SECTION --- */
+        .menu-section {
+            background-color: var(--secondary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary);
+            transform: scaleY(0);
+            transition: transform 0.4s;
+            transform-origin: bottom;
+        }
+
+        .menu-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1rem;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 1rem;
+        }
+
+        .menu-header h4 {
+            font-size: 1.5rem;
+        }
+
+        .menu-price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .menu-desc {
+            color: #777;
+            font-size: 0.95rem;
+        }
+
+        /* --- REVIEWS SECTION --- */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            position: relative;
+        }
+
+        .review-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .reviewer {
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .stars {
+            color: #f1c40f;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- LOCATION SECTION --- */
+        .location-section {
+            background: var(--dark);
+            color: white;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .location-info {
+            flex: 1;
+            padding: 5rem;
+            min-width: 400px;
+        }
+
+        .location-info h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .info-item i {
+            width: 40px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .map-container {
+            flex: 1;
+            min-width: 400px;
+            height: 100%;
+            min-height: 500px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(100%) invert(92%) contrast(83%);
+            /* Custom Map Style */
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #111;
+            color: #888;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script><script>AOS.init();
+        </script>
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            /* Simplified for demo */
+            .location-info {
+                padding: 3rem 1.5rem;
+            }
+
+            .section {
+                padding: 4rem 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar">
+        <div class="logo">
+            Cafe Sweetheart
+            <span>ক্যাফে সুইটহার্ট</span>
+        </div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#menu">Menu</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#location">Visit</a>
+        </div>
+        <a href="#location" class="cta-btn">Book a Table</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <!-- Using a high-quality cafe video from Pexels -->
+        <video autoplay muted loop class="video-bg">
+            <source src="https://videos.pexels.com/video-files/3196233/3196233-uhd_2560_1440_25fps.mp4"
+                type="video/mp4">
+        </video>
+
+        <div class="hero-content">
+            <h1>A Sweet Escape</h1>
+            <p>Experience the perfect blend of ambiance, service, and taste in the heart of Kolkata.</p>
+            <a href="#menu" class="cta-btn">View Menu</a>
+        </div>
+    </header>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section">
+        <div class="section-subtitle" data-aos="fade-up">Our Story</div>
+        <h2 class="section-title" data-aos="fade-up">More Than Just A Cafe</h2>
+
+        <div class="about-grid">
+            <div class="about-img" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    alt="Cafe Interior">
+            </div>
+            <div class="about-text" data-aos="fade-left">
+                <h3>Atmosphere & Service</h3>
+                <p>Rated <strong>4.9 Stars</strong> by our guests, Cafe Sweetheart is a hidden gem in Bijoygarh. We
+                    believe in creating a "home away from home" experience.</p>
+                <p>Our guests often describe us as "cute," "pretty," and "heavenly." Whether you are here for a quick
+                    takeaway or a relaxing dine-in, our friendly staff is ready to welcome you like family.</p>
+                <a href="#location" class="cta-btn" style="margin-top: 1rem; display:inline-block;">Find Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="section menu-section">
+        <div class="section-subtitle" data-aos="fade-up">Culinary Delights</div>
+        <h2 class="section-title" data-aos="fade-up">Our Favorites</h2>
+
+        <div class="menu-grid">
+            <!-- Item 1 -->
+            <div class="menu-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="menu-header">
+                    <h4>Signature Main Course</h4>
+                    <span class="menu-price">₹250+</span>
+                    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+                    <script>
+                        AOS.init();
+                    </script>
